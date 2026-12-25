@@ -24,7 +24,7 @@ const Meal = () => {
 
     const searchRecipe = (evt) => {
         if (evt.key === "Enter") {
-            setUrl(`https://www.themealdb.com/api/json/v1/1/search.php?s=${search}`);
+            setUrl(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}`);
         }
     };
 
@@ -35,7 +35,7 @@ const Meal = () => {
                 <h4>All the food recipes available here. Search for your recipe</h4>
             </div>
             <div className="searchBox">
-                <input type="search" className="search-bar" onChange={e => setSearch(e.target.value)} onKeyUpCapture={searchRecipe} />
+                <input type="search" aria-label="Search recipes" placeholder="Search recipes, then press Enter" className="search-bar" onChange={e => setSearch(e.target.value)} onKeyUpCapture={searchRecipe} />
             </div>
             <div className="container">
                 {show ? <MealItem data={item} /> : <div>Not Found</div>}

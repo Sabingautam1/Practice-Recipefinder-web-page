@@ -24,6 +24,8 @@ body {
 .search-bar {
     margin: 1rem 0;
     width: 400px;
+    max-width: 100%;
+    box-sizing: border-box;
     height: 40px;
     border: none;
     outline: none;
@@ -52,7 +54,7 @@ img {
 }
 
 .card h3 {
-    color: rgb(20, 19, 19);
+    color: #fff;
     font-size: 18px;
 }
 
@@ -90,17 +92,23 @@ img {
     box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
 }
 
+.recipe-photo {
+    max-width: 420px;
+    border-radius: 1rem;
+}
+
 .recipe-details {
-    width: 70%;
     margin: 2rem auto;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
 }
 
 .ingredients, .instructions {
-    flex-basis: 50%;
-    text-align: justify; /* Correct spelling */
+    flex: 1 1 260px;
+    text-align: left;
+    line-height: 1.6;
 }
 
 .ingredients h4 {
@@ -117,4 +125,8 @@ iframe {
 .video {
     width: 80%;
     margin: 3rem auto;
+}
+
+.instructions p {
+    white-space: pre-line;
 }
